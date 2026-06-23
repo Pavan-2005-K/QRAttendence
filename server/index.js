@@ -16,8 +16,19 @@ const app = express();
 
 // Middleware
 
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || '*';
-app.use(cors({ origin: CLIENT_ORIGIN }));
+const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:3000',
+  'https://qr-attendence-nine.vercel.app'
+];
+
+const allowedOrigins = process.env.CLIENT_ALLOWED_ORIGINS
+  ? process.env.CLIENT_ALLOWED_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
+  : DEFAULT_ALLOWED_ORIGINS;
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 
 app.use(express.json()); // Allows the server to understand JSON data
 
