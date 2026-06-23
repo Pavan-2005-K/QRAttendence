@@ -3,6 +3,8 @@ import { Html5QrcodeScanner } from 'html5-qrcode';
 import axios from 'axios';
 import '../App.css';
 
+const API_URL = process.env.REACT_APP_API_URL || '';
+
 // ── helpers ───────────────────────────────────────────────────
 const pctClass = (p) => {
   const n = parseFloat(p);
@@ -105,7 +107,7 @@ const StudentDashboard = () => {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/attendance/my-stats', {
+      const res = await axios.get(`${API_URL}/api/attendance/my-stats`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStats(res.data);
@@ -153,7 +155,7 @@ const StudentDashboard = () => {
   const markAttendance = async (sessionId) => {
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/attendance/mark',
+        `${API_URL}/api/attendance/mark`,
         { sessionId },
         { headers: { Authorization: `Bearer ${token}` } }
       );

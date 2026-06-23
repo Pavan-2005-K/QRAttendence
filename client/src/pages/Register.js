@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 
+const API_URL = process.env.REACT_APP_API_URL || '';
+
 const SUBJECTS = [
   'Software Engineering',
   'Design and Analysis of Algorithms',
@@ -28,7 +30,7 @@ const Register = () => {
     if (!formData.subject) { alert('Please select a subject'); return; }
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/register', formData);
+      const res = await axios.post(`${API_URL}/api/auth/register`, formData);
       alert(res.data.msg);
       navigate('/login');
     } catch (err) {

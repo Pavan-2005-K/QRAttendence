@@ -452,3 +452,28 @@ nav {
   transition: all 0.15s;
 }
 .tab-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+/* ── Scan Image File — white text inside black scanner box ── */
+#reader__dashboard_section_fileselection,
+#reader__dashboard_section_fileselection span,
+#reader__dashboard_section_fileselection label {
+  color: white !important;
+}
+
+#html5-qrcode-button-file-selection {
+  background: transparent !important;
+  color: white !important;
+  border: 1.5px solid rgba(255,255,255,0.35) !important;
+  border-radius: 8px !important;
+  padding: 7px 16px !important;
+  font-family: 'Syne', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  margin: 4px !important;
+}
+#html5-qrcode-button-file-selection:hover {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: white !important;
+}

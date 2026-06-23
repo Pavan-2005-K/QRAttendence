@@ -3,6 +3,8 @@ import QRCode from 'qrcode';
 import axios from 'axios';
 import '../App.css';
 
+const API_URL = process.env.REACT_APP_API_URL || '';
+
 const QR_DURATION = 60;
 
 // ── tiny helpers ──────────────────────────────────────────────
@@ -46,7 +48,7 @@ const AttendanceModal = ({ token, onClose }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/attendance/student-list', {
+    axios.get(`${API_URL}/api/attendance/student-list`, {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => { setData(res.data); setLoading(false); })
       .catch(() => setLoading(false));
@@ -118,9 +120,9 @@ const TeacherDashboard = () => {
   const fetchStats = async () => {
     try {
       const [sessRes, stuRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/attendance/total-sessions',
+        axios.get(`${API_URL}/api/attendance/total-sessions`,
           { headers: { Authorization: `Bearer ${token}` } }),
-        axios.get('http://localhost:5000/api/attendance/total-students',
+        axios.get(`${API_URL}/api/attendance/total-students`,
           { headers: { Authorization: `Bearer ${token}` } })
       ]);
       setTotalClasses(sessRes.data.count);
@@ -143,7 +145,7 @@ const TeacherDashboard = () => {
     const sessionId = `session_${Date.now()}`;
     try {
       await axios.post(
-        'http://localhost:5000/api/attendance/create-session',
+        `${API_URL}/api/attendance/create-session`,
         { sessionId, subject: user.subject },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -162,7 +164,7 @@ const TeacherDashboard = () => {
     if (!window.confirm('Remove this QR? Attendance already marked for it will also be deleted.')) return;
     try {
       await axios.delete(
-        `http://localhost:5000/api/attendance/delete-session/${qrValue}`,
+        `${API_URL}/api/attendance/delete-session/${qrValue}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setImageUrl('');
